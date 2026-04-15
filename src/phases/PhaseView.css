@@ -1,0 +1,262 @@
+.phase-view {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: url("/fondo_juego.png") center / cover no-repeat;
+  background-attachment: fixed;
+}
+
+.phase-header {
+  padding: 1rem;
+  display: flex;
+  justify-content: center;
+}
+
+.phase-info {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.requirement {
+  font-size: 0.85rem;
+  color: rgba(0, 0, 0, 0.8);
+  background: rgba(255, 255, 255, 0.4);
+  backdrop-filter: blur(5px);
+  padding: 0.4rem 1rem;
+  border-radius: 20px;
+  font-weight: 600;
+}
+
+.phase-content {
+  flex: 1;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.matches-section {
+  flex: 1;
+  display: contents;
+}
+
+.matches-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  align-items: center;
+  width: 100%;
+}
+
+/* Groups: 1 columna centrada */
+.matches-list.phase-groups {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Round16: 2 columnas */
+.matches-list.phase-round16 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+/* Eighthfinals: 2 columnas */
+.matches-list.phase-eighthfinals {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+/* Quarterfinals: 2 columnas */
+.matches-list.phase-quarterfinals {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+/* Semifinals: 1 columna centrada */
+.matches-list.phase-semifinals {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Final: 2 equipos grandes */
+.final-teams-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+}
+
+.final-teams {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+.final-team-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-radius: 20px;
+  padding: 2rem;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.final-team-card:hover {
+  transform: scale(1.05);
+  border-color: rgba(34, 197, 94, 0.7);
+}
+
+.final-team-card.selected {
+  background: rgba(34, 197, 94, 0.3);
+  border-color: #22c55e;
+  box-shadow: 0 0 20px rgba(34, 197, 94, 0.4);
+}
+
+.final-flag {
+  font-size: 5rem;
+  line-height: 1;
+}
+
+.final-name {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: rgba(0, 0, 0, 0.9);
+  text-align: center;
+}
+
+.final-vs {
+  font-size: 2rem;
+  font-weight: 900;
+  color: #22c55e;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+@media (max-width: 480px) {
+  .final-teams {
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .final-team-card {
+    padding: 1.5rem;
+    width: 100%;
+    max-width: 280px;
+  }
+
+  .final-flag {
+    font-size: 4rem;
+  }
+
+  .final-name {
+    font-size: 1.1rem;
+  }
+
+  .final-vs {
+    font-size: 1.5rem;
+  }
+}
+
+.matches-section h2 {
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: rgba(0, 0, 0, 0.9);
+  margin: 0 0 2.5rem 0;
+  text-align: center;
+  letter-spacing: 3px;
+  text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.5);
+}
+
+.pulse-title {
+  animation: pulse-text 2s ease-in-out infinite;
+}
+
+@keyframes pulse-text {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(1.02);
+  }
+}
+
+.phase-footer {
+  padding: 1rem;
+  width: 100%;
+  max-width: 350px;
+  margin: 3rem auto 2rem;
+}
+
+.save-button {
+  width: 100%;
+  padding: 1.5rem 3rem;
+  font-size: 1.4rem;
+  font-weight: 800;
+  letter-spacing: 3px;
+  border: none;
+  border-radius: 15px;
+  background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+  color: white;
+  cursor: pointer;
+  box-shadow: 0 8px 30px rgba(34, 197, 94, 0.4);
+  animation: pulse-save 2s ease-in-out infinite;
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s,
+    opacity 0.2s;
+}
+
+@keyframes pulse-save {
+  0%,
+  100% {
+    transform: scale(1);
+    box-shadow:
+      0 8px 30px rgba(34, 197, 94, 0.4),
+      0 0 0 0 rgba(34, 197, 94, 0.7);
+  }
+  50% {
+    transform: scale(1.03);
+    box-shadow:
+      0 8px 30px rgba(34, 197, 94, 0.4),
+      0 0 0 15px rgba(34, 197, 94, 0);
+  }
+}
+
+.save-button:hover:not(:disabled) {
+  transform: scale(1.02);
+  box-shadow: 0 6px 20px rgba(34, 197, 94, 0.4);
+}
+
+.save-button:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.save-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  background: linear-gradient(135deg, #6b7280 0%, #4b5563 100%);
+  box-shadow: none;
+}

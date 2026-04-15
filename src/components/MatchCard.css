@@ -1,0 +1,266 @@
+.match-card {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-radius: 20px;
+  padding: 1.5rem;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  transition: border-color 0.2s;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 480px;
+}
+
+.match-card:hover {
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+.match-number {
+  text-align: center;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #22c55e;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 0.75rem;
+}
+
+.match-date {
+  text-align: center;
+  font-size: 0.85rem;
+  color: rgba(0, 0, 0, 0.6);
+  margin-bottom: 1rem;
+}
+
+.match-teams {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.team {
+  flex: 1;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.team-flag {
+  font-size: 3rem;
+  line-height: 1;
+}
+
+.team-name {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: rgba(0, 0, 0, 0.8);
+  text-align: center;
+  line-height: 1.2;
+  word-break: break-word;
+  hyphens: auto;
+}
+
+.score-inputs {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-shrink: 0;
+}
+
+.score-input {
+  width: 60px;
+  height: 60px;
+  font-size: 1.6rem;
+  font-weight: 700;
+  text-align: center;
+  border: 2px solid rgba(0, 0, 0, 0.2);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.4);
+  color: rgba(0, 0, 0, 0.9);
+  transition: border-color 0.2s, background 0.2s;
+  padding: 0;
+}
+
+.score-input:focus {
+  outline: none;
+  border-color: #22c55e;
+  background: rgba(255, 255, 255, 0.6);
+}
+
+.score-input:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.score-input::-webkit-inner-spin-button,
+.score-input::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.score-input[type=number] {
+  -moz-appearance: textfield;
+}
+
+.score-separator {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: rgba(0, 0, 0, 0.5);
+}
+
+.match-card.incomplete {
+  opacity: 0.8;
+  border-style: dashed;
+}
+
+.team-name.tbd {
+  color: rgba(0, 0, 0, 0.5);
+  font-style: italic;
+}
+
+.tbd-warning {
+  text-align: center;
+  font-size: 0.65rem;
+  color: rgba(0, 0, 0, 0.6);
+  margin-top: 0.25rem;
+  padding-top: 0.25rem;
+  border-top: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+@media (max-width: 480px) {
+  .match-card {
+    max-width: 100%;
+    padding: 1.25rem;
+  }
+
+  .team-flag {
+    font-size: 2.5rem;
+  }
+
+  .team-name {
+    font-size: 0.9rem;
+  }
+
+  .score-input {
+    width: 55px;
+    height: 55px;
+    font-size: 1.4rem;
+  }
+
+  .score-separator {
+    font-size: 1.2rem;
+  }
+}
+
+/* Responsive adjustments for larger screens */
+@media (min-width: 600px) {
+  .team-flag {
+    font-size: 3rem;
+  }
+  
+  .team-name {
+    font-size: 1.1rem;
+  }
+  
+  .score-input {
+    width: 60px;
+    height: 60px;
+    font-size: 1.6rem;
+  }
+}
+
+/* Grid layouts for knockout phases - smaller cards */
+.matches-list.phase-round16 .match-card,
+.matches-list.phase-eighthfinals .match-card,
+.matches-list.phase-quarterfinals .match-card {
+  max-width: 100%;
+  margin-bottom: 0;
+  padding: 1rem;
+}
+
+.matches-list.phase-round16 .match-number,
+.matches-list.phase-eighthfinals .match-number,
+.matches-list.phase-quarterfinals .match-number {
+  font-size: 0.75rem;
+  margin-bottom: 0.5rem;
+}
+
+.matches-list.phase-round16 .match-date,
+.matches-list.phase-eighthfinals .match-date,
+.matches-list.phase-quarterfinals .match-date {
+  display: none;
+}
+
+.matches-list.phase-round16 .team-flag,
+.matches-list.phase-eighthfinals .team-flag,
+.matches-list.phase-quarterfinals .team-flag {
+  font-size: 1.8rem;
+}
+
+.matches-list.phase-round16 .team-name,
+.matches-list.phase-eighthfinals .team-name,
+.matches-list.phase-quarterfinals .team-name {
+  font-size: 0.7rem;
+}
+
+.matches-list.phase-round16 .team,
+.matches-list.phase-eighthfinals .team,
+.matches-list.phase-quarterfinals .team {
+  gap: 0.25rem;
+}
+
+.matches-list.phase-round16 .match-teams,
+.matches-list.phase-eighthfinals .match-teams,
+.matches-list.phase-quarterfinals .match-teams {
+  gap: 0.5rem;
+}
+
+.matches-list.phase-round16 .score-input,
+.matches-list.phase-eighthfinals .score-input,
+.matches-list.phase-quarterfinals .score-input {
+  width: 40px;
+  height: 40px;
+  font-size: 1.1rem;
+}
+
+.matches-list.phase-round16 .score-inputs,
+.matches-list.phase-eighthfinals .score-inputs,
+.matches-list.phase-quarterfinals .score-inputs {
+  gap: 0.5rem;
+}
+
+.matches-list.phase-round16 .score-separator,
+.matches-list.phase-eighthfinals .score-separator,
+.matches-list.phase-quarterfinals .score-separator {
+  font-size: 1rem;
+}
+
+/* Full size for groups and semifinals */
+.matches-list.phase-groups .match-card,
+.matches-list.phase-semifinals .match-card {
+  margin-bottom: 4rem;
+  max-width: 480px;
+  padding: 1.5rem;
+}
+
+.matches-list.phase-groups .team-flag,
+.matches-list.phase-semifinals .team-flag {
+  font-size: 3rem;
+}
+
+.matches-list.phase-groups .team-name,
+.matches-list.phase-semifinals .team-name {
+  font-size: 0.85rem;
+}
+
+.matches-list.phase-groups .score-input,
+.matches-list.phase-semifinals .score-input {
+  width: 60px;
+  height: 60px;
+  font-size: 1.6rem;
+}
